@@ -1,0 +1,26 @@
+def climbingLeaderboard(ranked, player):
+    unique_ranked = sorted(set(ranked))
+    result = []
+
+    n = len(unique_ranked)
+    i = 0
+
+    for score in player:
+        while i < n and score >= unique_ranked[i]:
+            i += 1
+        result.append(n - i + 1)
+
+    return result
+
+
+if __name__ == '__main__':
+    n = int(input())
+    ranked = list(map(int, input().split()))
+
+    m = int(input())
+    player = list(map(int, input().split()))
+
+    result = climbingLeaderboard(ranked, player)
+
+    for rank in result:
+        print(rank)
